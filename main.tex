@@ -1,0 +1,473 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+
+\newcommand{\Lz}{\Lambda_0}
+\newcommand{\eE}{\mathbb{E}_w}
+\DeclareMathOperator{\Real}{Re}
+
+\title{An explicit constant in the average Goldbach formula on the Riemann hypothesis}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{}
+\subjclass[2020]{11P32, 11M26, 11N05}
+\keywords{Goldbach representations, Riemann hypothesis, explicit estimates, Selberg integral}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Lz(n)=\Lambda(n)-1$ and $F(N)=\sum_{m+m'\le N}\Lz(m)\Lz(m')$, the error term in Fujii's formula for $\sum_{n\le N}\psi_2(n)$, the number of Goldbach representations of the integers up to $N$ counted with von Mangoldt weights. On the Riemann hypothesis Languasco and Zaccagnini proved $F(N)=O(N\log^3 N)$. We show that on the Riemann hypothesis $|F(N)|\le 338\,N\log^3 N$ for every integer $N\ge 2$. The proof follows the route of Goldston and Suriajaya through Gallagher's lemma and makes each input explicit for all ranges: Cram\'er's mean value of $\psi(x)-x$ for every $X\ge 2$, and the multiplicative Selberg integral for every $X\ge 2$ and every $0<\delta\le 1/7$. The only earlier explicit bound for this error term that we know of has order $N\log^5 N$ and holds for $\log N\ge 10^6$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Write $\psi_2(n)=\sum_{m+m'=n}\Lambda(m)\Lambda(m')$ for the weighted number of representations of $n$ as a sum of two prime powers, and put
+\[
+S(N)=\sum_{n\le N}\psi_2(n),\qquad \Lz(n)=\Lambda(n)-1,\qquad F(N)=\sum_{\substack{m,m'\ge 1\\ m+m'\le N}}\Lz(m)\Lz(m').
+\]
+Goldston and Suriajaya \cite[(39)--(41) and Theorem~1]{GS} observed that $S(N)=2\psi_1(N)-N(N-1)/2+F(N)$ with $\psi_1(x)=\int_0^x\psi(t)\,dt$, so that the explicit formula for $\psi_1$ gives, for $N\ge 2$,
+\begin{equation}\label{eq:fujii}
+S(N)=\frac{N^2}{2}-2\sum_\rho\frac{N^{\rho+1}}{\rho(\rho+1)}-\Bigl(2\log 2\pi-\frac12\Bigr)N+2\frac{\zeta'}{\zeta}(-1)-\sum_{k\ge1}\frac{N^{1-2k}}{k(2k-1)}+F(N),
+\end{equation}
+with no hypothesis. On the Riemann hypothesis (RH), Fujii \cite{Fujii,FujiiII} showed first that $S(N)=N^2/2+O(N^{3/2})$ and then proved a formula of this shape with error $O((N\log N)^{4/3})$; Granville \cite{Granville} gave another proof of the latter. Bhowmik and Schlage-Puchta \cite{BSP} reduced the error to $O(N\log^5 N)$ and showed that unconditionally it is $\Omega(N\log\log N)$. Languasco and Zaccagnini \cite{LZ} obtained $O(N\log^3 N)$ on RH, and Goldston and Yang \cite{GY} and Goldston and Suriajaya \cite[Theorem~4]{GS} gave further proofs of that bound. Related explicit formulae for Ces\`aro--Riesz means are in \cite{BKP,Cantarini}, and the connection between the size of $F(N)$ and zero-free regions is studied in \cite{BCSS}.
+
+None of these proofs gives a numerical constant. The only explicit estimate for $S(N)$ that we know of is due to Bhowmik, Ernvall-Hyt\"onen and Palojärvi \cite[Theorem~3.2]{BEP}, who prove unconditionally that for $\log x\ge 10^6$,
+\[
+\Bigl|S(x)-\frac{x^2}{2}+2\sum_{|\rho|<x}\frac{x^{\rho+1}}{\rho(\rho+1)}\Bigr|\le 13.149(\log x)^5x^{2B^*(x)},
+\]
+where $B^*(x)$ is a bound for the real parts of the zeros up to a height depending on $x$; on RH this is $13.149\,x\log^5 x$. They follow the route of Bhowmik, Halupczok, Matsumoto and Suzuki \cite{BHMS}, who use the circle method of \cite{BSP}; it loses two logarithms against \cite{LZ}, and the bound above starts only at $e^{10^6}$.
+
+The $\log^3$ proofs pass through mean values of $\psi$ over all scales. In the Goldston--Suriajaya form the inputs are
+\[
+H(x)=\int_0^x(\psi(t)-t)^2\,dt,\qquad J(x,h)=\int_0^x\bigl(\psi(t+h)-\psi(t)-h\bigr)^2\,dt,
+\]
+with Cram\'er's bound $H(x)\ll x^2$ and the Selberg bound $J(x,h)\ll hx\log^2(2x/h)$, needed for every $1\le h\le x$. Explicit versions of these are known on RH, but only in restricted ranges. Brent, Platt and Trudgian \cite{BPT} prove that $\limsup_{X\to\infty} X^{-2}\int_X^{2X}(\psi(x)-x)^2dx\le 0.8603$. Cully-Hugill and Dudek \cite{CHD} bound the multiplicative Selberg integral for $\theta$ when $x\ge 10^8$ and $\delta\le 10^{-8}$, and Chirre and Hagen \cite{CH} do so for $\psi$ when $x\ge 10^{13}$ and $\delta\le 10^{-13}$. The averaging in the Goldbach problem uses $J(x,h)$ for $h$ comparable to $x$ as well, so none of these ranges suffices.
+
+Our result is the following.
+
+\begin{theorem}\label{thm:main}
+Assume the Riemann hypothesis. For every integer $N\ge 2$,
+\[
+|F(N)|\le 338\,N\log^3 N .
+\]
+\end{theorem}
+
+In words: on RH the averaged Goldbach count $S(N)$ differs from the main term and the sum over zeros in \eqref{eq:fujii} by at most $338N\log^3N$, at every $N$, with nothing left implicit. Combined with \eqref{eq:fujii} and a bound for the zeros with $|\rho|\ge N$, this gives an explicit form of the Languasco--Zaccagnini formula (\cref{cor:S}). For integers $N\ge e^{10^6}$ it improves the bound of \cite{BEP} on RH, by a factor of about $3.9\cdot 10^{10}$ at $N=e^{10^6}$; for smaller $N$ we know of no explicit bound of this order.
+
+Three things make the constant computable for all $N$. First, the constant $0.8603$ of \cite{BPT} is a bound for an absolutely convergent double sum over zeros with no $x$ in it, and an exact $L^2$ identity turns it into a bound for $\int_X^{2X}(\psi-x)^2$ valid for every $X\ge 2$, with an explicit lower-order term (\cref{prop:A}). Second, the multiplicative Selberg integral is bounded for every $X\ge 2$ and $0<\delta\le 1/7$ by an explicit Gallagher lemma on the logarithmic scale, in which the diagonal is controlled by a tent-weighted count of zeros using the explicit Riemann--von Mangoldt formula (\cref{prop:B}). Third, in the assembly the dyadic decomposition in the frequency variable is replaced by an exact integral identity, the Gallagher window length is optimised, and the resulting bound is reduced to a closed-form function of $\log N$ whose monotone pieces can be checked on a finite grid of cells (\cref{sec:assembly}).
+
+The constant $338$ is essentially the limit of the method: the bound we prove for $|F(N)|/(N\log^3N)$ tends to $337.56$. For $100\le N\le 2\cdot 10^6$ the observed maximum of $|F(N)|/(N\log^3 N)$ is $0.0093$, and \cref{tab:values} gives much smaller proven values at sample $N$. The main losses are discussed in \cref{sec:losses}.
+
+\begin{remark}
+Proofs of the Riemann hypothesis have been announced \cite{Banks,ERH}; we do not use them, and if one of them holds then \cref{thm:main} and \cref{cor:S} are unconditional.
+\end{remark}
+
+\subsection*{Notation} We write $f\ll g$ and $f=O(g)$ when $|f|\le Cg$ for an absolute constant $C$, and $f=\Omega(g)$ when $f=o(g)$ fails. On RH, $\rho=\frac12+i\gamma$ runs over the nontrivial zeros of $\zeta$ with multiplicity. $N(T)$ is the number of zeros with $0<\gamma\le T$. We write $e(x)=e^{2\pi i x}$, $R(u)=\psi(u)-\lfloor u\rfloor=\sum_{n\le u}\Lz(n)$, and $\gamma_E$ for Euler's constant.
+
+\section{Two lemmas}
+
+\begin{lemma}[Gallagher, explicit]\label{lem:G}
+Let $S(u)=\sum_j a_je^{ig_ju}$ be a finite sum with real $g_j$ and complex $a_j$. Let $U>0$, $0<W<\pi/U$, and $s=\sin(WU)/(WU)$. Then
+\[
+\int_{-U}^{U}|S(u)|^2du\le\frac{\pi}{2W^2s^2}\int_{-\infty}^{\infty}\Bigl|\sum_{|g_j-y|\le W}a_j\Bigr|^2dy\le\frac{\pi}{2W^2s^2}\sum_{j,k}|a_j||a_k|\bigl(2W-|g_j-g_k|\bigr)_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+The step function $K(y)=\sum_ja_j\mathbf 1[|y-g_j|\le W]$ has Fourier transform $\int K(y)e^{iuy}dy=S(u)\cdot 2\sin(Wu)/u$. By Plancherel, $\int|S(u)|^2(2\sin(Wu)/u)^2du=2\pi\int|K|^2$. For $|u|\le U$ we have $|Wu|\le\pi$, and $\sin z/z$ decreases on $[0,\pi]$, so $(2\sin(Wu)/u)^2\ge 4W^2s^2$. This is the first inequality. For the second, $|K(y)|\le\sum_{|g_j-y|\le W}|a_j|$, and the set of $y$ with $|y-g_j|\le W$ and $|y-g_k|\le W$ has measure $(2W-|g_j-g_k|)_+$.
+\end{proof}
+
+The same argument with $e(n\alpha)$ in place of $e^{ig_ju}$ and the indicator of an interval of length $H'$ gives the form used in \cref{sec:assembly}: if $\sum|a_n|<\infty$, $H'>0$, $0<\phi\le\pi/2$ and $s=\sin\phi/\phi$, then
+\begin{equation}\label{eq:Gadd}
+\int_{-\phi/(\pi H')}^{\phi/(\pi H')}\Bigl|\sum_na_ne(n\alpha)\Bigr|^2d\alpha\le\frac{1}{H'^2s^2}\int_{-\infty}^{\infty}\Bigl|\sum_{x<n\le x+H'}a_n\Bigr|^2dx .
+\end{equation}
+
+\begin{lemma}[explicit formula in mean square]\label{lem:L2}
+Let $c(x)=\log 2\pi+\frac12\log(1-x^{-2})$. For fixed $2\le X<X'$, as $T\to\infty$ through non-ordinates,
+\[
+\sum_{|\gamma|\le T}\frac{x^\rho}{\rho}\longrightarrow x-\psi(x)-c(x)\quad\text{in }L^2([X,X']).
+\]
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~12.5]{MV}, for $x\ge 2$ and $T\ge 2$, $\psi_0(x)=x-\sum_{|\gamma|\le T}x^\rho/\rho-c(x)+R(x,T)$ with $|R(x,T)|\ll (x/T)\log^2(xT)+\log x\cdot\min(1,x/(T\langle x\rangle))$, where $\langle x\rangle$ is the distance from $x$ to the nearest prime power other than $x$. On $[X,X']$ and for $T\ge X'$ this is bounded uniformly in $T$, and it tends to $0$ at every $x$ that is not a prime power. Dominated convergence gives the claim, since $\psi_0=\psi$ almost everywhere.
+\end{proof}
+
+On $[2,\infty)$ we have $1.694\le c(x)\le\log 2\pi$, and $|c((1+\delta)x)-c(x)|\le\frac23x^{-2}$ for $0<\delta\le1$ and $x\ge 2$.
+
+\section{The mean square of $\psi(x)-x$}
+
+\begin{proposition}\label{prop:A}
+Assume RH. For every $X\ge 2$,
+\[
+\int_X^{2X}(\psi(x)-x)^2dx\le\bigl(\sqrt{B}\,X+\log(2\pi)\sqrt X\bigr)^2,\qquad
+B=\sum_{\rho_1,\rho_2}\frac{|2^{2+i(\gamma_1-\gamma_2)}-1|}{|\rho_1\rho_2|\,|2+i(\gamma_1-\gamma_2)|}\le 0.8603 .
+\]
+\end{proposition}
+
+The bound $B\le 0.8603$ is \cite[Corollary~2]{BPT}: an interval-arithmetic evaluation of the finite double sum over $|\gamma|\le 260877$ together with a bound for the tail proved on RH. The qualifier ``for $X$ sufficiently large'' in \cite[Theorem~1]{BPT} concerns the passage from $B$ to the mean square through Ingham's argument, which we do not use.
+
+\begin{proof}
+On RH, $\rho_1+\overline{\rho_2}=1+i(\gamma_1-\gamma_2)$, so for finite $T$
+\[
+\int_X^{2X}\Bigl|\sum_{|\gamma|\le T}\frac{x^\rho}{\rho}\Bigr|^2dx=\sum_{|\gamma_1|,|\gamma_2|\le T}\frac{X^{2+i(\gamma_1-\gamma_2)}\bigl(2^{2+i(\gamma_1-\gamma_2)}-1\bigr)}{(2+i(\gamma_1-\gamma_2))\rho_1\overline{\rho_2}},
+\]
+whose modulus is at most $BX^2$. By \cref{lem:L2} and Minkowski's inequality in $L^2[X,2X]$, $\|\psi(x)-x\|\le\sqrt BX+\|c\|+o(1)$ as $T\to\infty$, and $\|c\|_{L^2[X,2X]}\le\log(2\pi)\sqrt X$.
+\end{proof}
+
+At $X=2,3,5,10,30,100$ the left side is $0.32,0.26,0.21,0.18,0.12,0.07$ times the bound.
+
+\begin{corollary}\label{cor:A}
+Assume RH. For $x\ge 4$,
+\[
+H(x)\le\frac B3x^2+\frac{2\log(2\pi)\sqrt B}{2^{3/2}-1}x^{3/2}+\log^2(2\pi)\,x+H(4)
+\le 0.28677x^2+1.86464x^{3/2}+3.37780x+H(4),
+\]
+with $H(4)=\frac83+\int_2^3(\log2-t)^2dt+\int_3^4(\log6-t)^2dt=9.01613\ldots$. We write $H_b(x)$ for the right side.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{prop:A} on $[x/2^k,x/2^{k-1}]$ for $k\ge1$ while $x/2^k\ge 2$, expand the square, and sum the geometric series; the remaining interval lies in $[0,4]$.
+\end{proof}
+
+\section{The multiplicative Selberg integral}
+
+Fix $0<\delta\le 1/7$ and put $a_\rho=((1+\delta)^\rho-1)/\rho$. By \cref{lem:L2} at $x$ and at $(1+\delta)x$,
+\begin{equation}\label{eq:mult}
+\psi((1+\delta)x)-\psi(x)-\delta x=-\sum_\rho a_\rho x^\rho-\bigl(c((1+\delta)x)-c(x)\bigr)\quad\text{in }L^2[X,2X].
+\end{equation}
+Since $(1+\delta)^\rho-1=\rho\int_0^{\log(1+\delta)}e^{\rho v}dv$, on RH
+\[
+|a_\rho|\le c_1:=2(\sqrt{1+\delta}-1),\qquad |a_\rho|\le\frac{c_2}{|\gamma|},\quad c_2:=1+\sqrt{1+\delta},
+\]
+and $c_1c_2=2\delta$, $c_1\le\delta$. Put $m(t)^2=\min(c_1^2,c_2^2/t^2)$ and $t_*=c_2/c_1$, so $t_*\ge 2/\delta\ge 14$.
+
+\emph{Step 1.} With $x=e^u$ and $e^{2u}\le 4X^2$ on $[\log X,\log 2X]$, an interval of half-length $U=\frac12\log 2$,
+\[
+\int_X^{2X}\Bigl|\sum_\rho a_\rho x^\rho\Bigr|^2dx\le 4X^2\int_{\log X}^{\log 2X}\Bigl|\sum_\rho a_\rho e^{i\gamma u}\Bigr|^2du\le 4X^2\frac{\pi}{2W^2s^2}\sum_{\gamma,\gamma'}|a_\rho||a_{\rho'}|(2W-|\gamma-\gamma'|)_+
+\]
+by \cref{lem:G} applied to truncations, after shifting the centre of the interval into the coefficients. Take $W<14.13$; then only pairs of the same sign contribute, and since $|a_{\overline\rho}|=|a_\rho|$ and $2|a||a'|\le|a|^2+|a'|^2$ the double sum is at most $2\sum_{\gamma>0}|a_\rho|^2w(\gamma)$ with $w(\gamma)=\sum_{\gamma'>0}(2W-|\gamma-\gamma'|)_+$.
+
+\emph{Step 2.} For $t>2\pi$ write $N(t)=N_m(t)+E(t)$ with $N_m(t)=\frac{t}{2\pi}\log\frac{t}{2\pi}-\frac{t}{2\pi}+\frac78$ and $|E(t)|\le 0.28\log t$ \cite[Corollary~1]{BPT}. Since $N(14)=0$ and $N_m(14)=0.43199\ldots$, Stieltjes integration of the tent $g(t)=(2W-|\gamma-t|)_+$ over $[14,\infty)$ gives, with constants $\alpha,\beta$ depending only on $W$,
+\[
+w(\gamma)\le\frac1{2\pi}\int_{14}^\infty g(t)\log\frac t{2\pi}\,dt+g(14)N_m(14)+0.28\int_{\operatorname{supp}g\cap[14,\infty)}\log t\,dt\le\alpha\log\gamma+\beta,
+\]
+\[
+\alpha=\frac{2W^2}{\pi}+1.12W,\qquad\beta=-\frac{2W^2}{\pi}\log2\pi+0.16W^2+2N_m(14)W+\frac{4W^3}{14\pi}.
+\]
+For the main term we use Jensen's inequality when $\gamma-2W\ge14$, and otherwise $4W^2\log((\gamma+2W)/2\pi)\le4W^2\log(\gamma/2\pi)+8W^3/14$; for the last term, $\log(\gamma+2W)\le\log\gamma+2W/14$.
+
+\emph{Step 3.} Put $\Phi(t)=m(t)^2(\alpha\log t+\beta)\ge0$ on $[14,\infty)$. Then
+\[
+\sum_{\gamma>0}\Phi(\gamma)\le\int_{14}^\infty\Phi(t)\frac{\log(t/2\pi)}{2\pi}dt+\Phi(14)N_m(14)+0.28\int_{14}^\infty|\Phi'(t)|\log t\,dt .
+\]
+$\Phi$ increases on $[14,t_*]$ and decreases afterwards (this uses $\log t>\frac12-\beta/\alpha$, true for the $W$ below). With $\ell=\log t_*$, where $\log(2/\delta)\le\ell\le\log(2/\delta)+2\log(1+\delta/4)$, and $c_1^2t_*=c_2^2/t_*=2\delta$, every integral is elementary and
+\begin{multline*}
+\sum_{\gamma>0}\Phi(\gamma)\le\frac\delta\pi\bigl[2\alpha\ell^2+2(\beta-\alpha\log2\pi)\ell+4\alpha-2\beta\log2\pi\bigr]\\
++c_1^2\Bigl[N_m(14)(\alpha\log14+\beta)+0.28\Bigl(2\ell(\alpha\ell+\beta)+\frac{\alpha(2\ell+1)}4+\frac\beta2\Bigr)\Bigr],
+\end{multline*}
+where a negative term from the lower limit has been dropped. Call the right side $G_W(\delta)$.
+
+\begin{proposition}\label{prop:B}
+Assume RH. For $X\ge 2$ and $0<\delta\le1/7$,
+\[
+\int_X^{2X}\bigl(\psi((1+\delta)x)-\psi(x)-\delta x\bigr)^2dx\le\Bigl(\sqrt{M(\delta)}\,X+\frac23X^{-3/2}\Bigr)^2,\qquad M(\delta)=\frac{4\pi}{W^2s^2}G_W(\delta).
+\]
+With $W=2.3$ (so $\alpha=5.9437\ldots$, $\beta=-2.2493\ldots$, $s=0.8974\ldots$),
+\[
+M(\delta)\le\delta\bigl(k_2\lambda^2+k_1\lambda+k_0\bigr),\qquad\lambda=\log(2/\delta),
+\]
+with $(k_2,k_1,k_0)=(12.56364,\,-23.15315,\,32.66000)$.
+\end{proposition}
+
+\begin{proof}
+The first statement combines \eqref{eq:mult}, Steps 1--3 and Minkowski's inequality, with $\|c((1+\delta)\cdot)-c(\cdot)\|_{L^2[X,2X]}\le\frac23X^{-3/2}$. For the second, insert $W=2.3$ into $G_W$ and bound $\ell$ by $\lambda\le\ell\le\lambda+2\log(1+1/28)$, from below in the terms whose coefficient is negative (here $\beta<0$ and $\beta-\alpha\log2\pi<0$) and from above in the others. The $c_1^2$ bracket then has positive coefficients in $\lambda$, so $c_1^2\le\delta^2\le\delta/7$ may be used in it. The resulting coefficients of $\lambda^2$, $\lambda$ and $1$ are $12.563637\ldots$, $-23.153154\ldots$ and $32.659998\ldots$; the stated values are upper bounds for them, and $\lambda>0$.
+\end{proof}
+
+The leading coefficient of the closed form is $8\alpha/(W^2s^2)=11.16$; the step $c_1^2\le\delta/7$ raises it to $12.56$. Integrating \cref{prop:B} dyadically gives $\int_1^x\le(\frac13+o(1))M(\delta)x^2\approx 4.2\,\delta\log^2(1/\delta)\,x^2$, against $2.2258\,\delta\log^2(2.0001/\delta)\,x^2$ in \cite{CH} for $x\ge10^{13}$, $\delta\le10^{-13}$. The constant here is worse, and the range is every $X\ge 2$ and every $\delta\le 1/7$.
+
+\section{The additive mean value}
+
+We use the Saffari--Vaughan averaging lemma \cite{SV} in the form proved in \cite[Lemma~3]{GS}, whose proof gives the inner range $[x/4,x]$: for any $f$ and $1\le h\le x/4$,
+\[
+\int_{x/2}^x\bigl(f(t+h)-f(t)\bigr)^2dt\le\frac{2x}h\int_0^{8h/x}\int_{x/4}^x\bigl(f(y+\delta y)-f(y)\bigr)^2dy\,d\delta .
+\]
+
+\begin{proposition}\label{prop:C}
+Assume RH. Let $H\ge1$ and $y>0$. Then
+\[
+J(y,H)\le 40Hy\,F_q\bigl(\log(y/4H)\bigr)+Q(H)+\varepsilon(y,H),
+\]
+where $F_q(x)=k_2x^2+b_1x+b_0$ with $b_1=k_2(1-2\log2)+k_1=-28.006$ and $b_0=k_2(3\log^22-\log2+\frac12)+k_1(\frac12-\log2)+k_0=52.814$; $Q(H)=2H_b(57H)+2H_b(56H)$; and
+\[
+0\le\varepsilon(y,H)\le 5.203\,f\bigl(\log(y/4)\bigr)^{1/2}+0.0034,\qquad f(L)=k_2(L^2+L+\tfrac12)+k_1(L+\tfrac12)+k_0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Take $f(t)=\psi(t)-t$ and $x\ge 56H$, so that $\eta=8H/x\le1/7$. Apply \cref{prop:B} on $[x/4,x/2]$ and $[x/2,x]$ inside the averaging lemma. The main part is
+\[
+\frac{2x}{H}\cdot\frac5{16}x^2\int_0^\eta M(\delta)\,d\delta\le\frac{2x}{H}\cdot\frac5{16}x^2\cdot\frac{\eta^2}2f(L)=20Hx\,f(L),\qquad L=\log\frac2\eta=\log\frac x{4H},
+\]
+since $\int_0^\eta\delta\log^2(2/\delta)d\delta=\frac{\eta^2}2(L^2+L+\frac12)$ and $\int_0^\eta\delta\log(2/\delta)d\delta=\frac{\eta^2}2(L+\frac12)$. The cross terms are $\frac{2x}H\int_0^\eta[\frac43\sqrt{M}((x/4)^{-1/2}+(x/2)^{-1/2})+\frac49((x/4)^{-3}+(x/2)^{-3})]d\delta$. By Cauchy--Schwarz, $\int_0^\eta\sqrt M\le(\eta\int_0^\eta M)^{1/2}\le\eta^{3/2}(f(L)/2)^{1/2}$, so they are at most
+\[
+\frac83\cdot\frac{2+\sqrt2}{\sqrt2}\cdot8^{3/2}\,\frac{H^{1/2}f(L)^{1/2}}{x}+\frac{512}{x^3}.
+\]
+Now let $x_j=y/2^j$, let $j_0$ be the least $j\ge0$ with $x_j<56H$, and split $[0,y]$ into the pieces $[x_j/2,x_j]$ for $0\le j<j_0$ and the remainder $[0,x_{j_0}]$. On the remainder, $(a-b)^2\le2a^2+2b^2$ with $a=\psi(t+H)-t-H$ and $b=\psi(t)-t$ gives $\int_0^{x_{j_0}}\le2H_b(x_{j_0}+H)+2H_b(x_{j_0})\le Q(H)$ by \cref{cor:A}, since $H_b$ increases; when $y<56H$ this bounds $J(y,H)$ itself. The main parts add up to at most
+\[
+20Hy\sum_{j\ge0}2^{-j}f(L_0-j\log2)=40Hy\,F_q(L_0),\qquad L_0=\log\frac{y}{4H},
+\]
+using $\sum_j2^{-j}=\sum_jj2^{-j}=2$ and $\sum_jj^22^{-j}=6$; extending the sum to all $j\ge0$ only adds terms, because $f$ has negative discriminant and so is positive. Since $F_q>0$ everywhere, the main term may be kept also when $y<56H$. For the cross terms, $\sum_j1/x_j\le2/(56H)$ and $\sum_jx_j^{-3}\le\frac87(56H)^{-3}$; with $H\ge1$, $L_j\le L_0\le\log(y/4)$, and $f$ increasing on $[0.422,\infty)\supset[\log14,\infty)$, this gives the bound for $\varepsilon$, since $\frac83\cdot\frac{2+\sqrt2}{\sqrt2}\cdot8^{3/2}\cdot\frac2{56}=5.2026\ldots$ and $512\cdot\frac87\cdot56^{-3}=0.00333\ldots$.
+\end{proof}
+
+So $J(y,H)\le(40k_2+o(1))Hy\log^2(y/H)$, and the factor $40$ is the cost of the averaging lemma. It splits as $2\cdot8\cdot\frac54\cdot2$. The first $2$ comes from $(a+b)^2\le2a^2+2b^2$ in the proof of the lemma, and the $8$ from the length $8H/x$ of the $\delta$-range. The $5/4$ comes from the inner range $[x/4,x]$ in place of $[x/2,x]$. The last $2$ appears because the mean of $\delta$ over $[0,8H/x]$ is $4H/x$, against $\delta=2H/x$ for the natural scale on $[x/2,x]$.
+
+\section{Assembly}\label{sec:assembly}
+
+Put $S(\alpha)=\sum_{n\ge1}\Lz(n)e^{-n/N}e(n\alpha)$ and $W(N,h)=\int_0^{1/(2h)}|S(\alpha)|^2d\alpha$. Since $\Lz$ is real, $|S(-\alpha)|=|S(\alpha)|$.
+
+\emph{Step 1: the kernel.} With $z=e^{1/N}e(-\alpha)$, comparing coefficients gives $F(N)=\int_0^1S(\alpha)^2\sum_{n\le N}z^n\,d\alpha$ \cite[(40)]{GS}. Now $|\sum_{n\le N}z^n|\le\sum_{n\le N}e^{n/N}\le(e-1)(N+1)$, and also $|\sum_{n\le N}z^n|\le e^{1/N}(e+1)/|z-1|$ with $|z-1|^2\ge4e^{1/N}\sin^2\pi\alpha\ge16\alpha^2$ on $[0,\frac12]$. Hence $|\sum_{n\le N}z^n|\le c'\min(N',1/\alpha)$ with $c'=(e+1)e^{1/N}/4$ and $N'=(e-1)(1+1/N)N/c'\le\rho_0N$, $\rho_0=4(e-1)/(e+1)$, and
+\[
+|F(N)|\le2c'\int_0^{1/2}|S(\alpha)|^2\min(N',1/\alpha)\,d\alpha .
+\]
+
+\emph{Step 2: an integral in place of a dyadic sum.} Writing $\min(N',1/\alpha)=\int_{\max(\alpha,1/N')}^\infty t^{-2}dt$ and substituting $t=1/(2h)$,
+\[
+\int_0^{1/2}|S|^2\min(N',1/\alpha)\,d\alpha=2\int_1^{N'/2}W(N,h)\,dh+2W(N,1).
+\]
+
+\emph{Step 3: Gallagher.} Let $\phi=1.16556$ and put $\lambda_0=2\phi/\pi=0.742019$, $s=\sin\phi/\phi=0.788470$ (both rounded) and $H'=\lambda_0h$. Any $0<\phi\le\pi/2$ is admissible in \eqref{eq:Gadd}; this value is the root $1.16556\ldots$ of $\tan\phi=2\phi$, which minimises $\phi/\sin^2\phi$, cut after five decimals. By \eqref{eq:Gadd} with $a_n=\Lz(n)e^{-n/N}$ and $A(x)=\sum_{n\le x}a_n$,
+\[
+W(N,h)\le\frac{1}{2\lambda_0^2h^2s^2}(I_1+I_2),\qquad I_1=\int_0^{H'}|A(x)|^2dx,\quad I_2=\int_0^\infty|A(x+H')-A(x)|^2dx .
+\]
+
+\emph{Step 4: partial summation.} Let $\eE[f]=\int_0^\infty e^{-s}f(Ns/2)\,ds$; if $f(y)=\int_0^yg$ then $\int_0^\infty g(x)e^{-2x/N}dx=\eE[f]$. Put $J_R(y,H')=\int_0^y(R(t+H')-R(t))^2dt$. Partial summation and Minkowski's inequality give
+\begin{gather*}
+I_1\le\Bigl(1+\frac{H'}{\sqrt2N}\Bigr)^2\Bigl(\sqrt{H(H')}+\sqrt{(H'+1)/3}\Bigr)^2,\\
+\sqrt{I_2}\le\sqrt{\eE[J_R(\cdot,H')]}+\frac{H'}N\bigl(1+e^{H'/N}\bigr)\sqrt{\eE\bigl[\textstyle\int_0^{\cdot}R^2\bigr]},
+\end{gather*}
+together with $J_R(y,H')\le(\sqrt{J(y,H')}+\sqrt{(y+1)/4})^2$ and $\int_0^yR^2\le(\sqrt{H(y)}+\sqrt{(y+1)/3})^2$, which come from $R(u)=(\psi(u)-u)+\{u\}$.
+
+\emph{Step 5: the first window.} $W(N,h)$ is nonincreasing in $h$, and by Parseval
+\[
+W(N,1)=\frac12\sum_n\Lz(n)^2e^{-2n/N}\le P(N):=\frac12\Bigl[\frac N2+1.04\Bigl(\frac N2\Bigl(\log\frac N2+1-\gamma_E\Bigr)+\frac1{2N}\Bigr)\Bigr],
+\]
+since $\Lz(n)^2=1$ off prime powers, $\Lz(n)^2\le\Lambda(n)\log n$ on them, $\sum_{n\ge1}e^{-2n/N}\le N/2$, $\sum_{n\le u}\Lambda(n)\log n\le\psi(u)\log u\le1.04\,u\log u$ \cite[Theorem~12]{RS}, $\int_0^\infty\frac2Ne^{-2u/N}u\log u\,du=\frac N2(\log\frac N2+1-\gamma_E)$ and $\int_0^1u|\log u|\,du=\frac14$.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{Theorem~1.1}}
+
+(i) $2\le N\le 1.3\cdot10^5$. Here no hypothesis is needed. Since $m,m'\le N-1$ in $F(N)$ and $|\Lz(m)|\le\Lambda(m)+1$, and $\psi(x)<1.03883x$ for all $x>0$ \cite[Theorem~12]{RS},
+\[
+|F(N)|\le(\psi(N)+N)^2\le4.1616N^2 .
+\]
+The function $N/\log^3N$ decreases up to $e^3$ and increases afterwards, so on $[2,1.3\cdot10^5]$ we get $4.1616N/\log^3N\le\max(25.0,331.4)<338$.
+
+(ii) $N\ge1.3\cdot10^5$. Fix $h_1=10$. By Steps 1, 2 and 5,
+\[
+|F(N)|\le2c'\Bigl[2\int_{h_1}^{N'/2}W(N,h)\,dh+2h_1P(N)\Bigr].
+\]
+For $h\ge h_1$ we have $H'=\lambda_0h\ge1$. Moments of $\log s$ under $se^{-s}ds$ (mean $1-\gamma_E$, second moment $\mu_2=(1-\gamma_E)^2+\pi^2/6-1$) give
+\begin{gather*}
+\eE\bigl[40H'y\,F_q(\log(y/4H'))\bigr]=20H'N\,F_s\bigl(\log(N/8H')\bigr),\\
+F_s(l)=k_2l^2+(2(1-\gamma_E)k_2+b_1)l+k_2\mu_2+b_1(1-\gamma_E)+b_0 .
+\end{gather*}
+In Steps 3--4 use $\sqrt{I_1+I_2}\le\sqrt{I_1}+\sqrt{I_2}$, then Minkowski's inequality in $L^2(e^{-s}ds)$ for $\eE$, and \cref{prop:C} with $\eE[\varepsilon]\le5.203\,E_f(N)^{1/2}+0.0034$ by Jensen's inequality, where $E_f(N)=\eE[f(\log(y/4))]$. Then $\lambda_0sh\sqrt{2W(N,h)}$ is at most a sum of five square roots, and Minkowski's inequality in $L^2(dh/h^2)$ on $[h_1,N'/2]$ gives
+\[
+2\int_{h_1}^{N'/2}W\,dh\le(\lambda_0s)^{-2}\bigl(\sqrt{\xi_1}+\cdots+\sqrt{\xi_5}\bigr)^2,\qquad
+\xi_1=20\lambda_0N\int_{l_{\rm lo}}^{l_{\rm hi}}F_s(l)\,dl\le20\lambda_0N\,\Phi_1(\log N),
+\]
+with $l_{\rm hi}=\log(N/8\lambda_0h_1)$, $l_{\rm lo}=\log(N/4\lambda_0N')\ge-\log(4\lambda_0\rho_0)$ and
+\[
+\Phi_1(L)=\int_{-\log(4\lambda_0\rho_0)}^{L-\log(8\lambda_0h_1)}F_s(l)\,dl ;
+\]
+the lower limit may be moved down because $F_s>0$. For $h_1=10$ this is the cubic
+\[
+\Phi_1(L)=4.18788L^3-59.9969L^2+331.821L-506.507 ,
+\]
+with coefficients rounded to the digits shown.
+The other four terms come from $Q(H')+\eE[\varepsilon]$, from $(y+1)/4$, from the factor $(H'/N)(1+e^{H'/N})$, and from $I_1$. With $h_m=\rho_0N/2$, $Q(H)=q_2H^2+q_{3/2}H^{3/2}+q_1H+q_0$ where $q_2=\frac{2B}3(57^2+56^2)$, $q_{3/2}=2C_B(57^{3/2}+56^{3/2})$, $C_B=2\log(2\pi)\sqrt B/(2^{3/2}-1)$, $q_1=226\log^2(2\pi)$, $q_0=4H(4)$, each is $\xi_i\le\kappa_i(N)N$ with
+\begin{align*}
+\kappa_2&=\frac1N\Bigl[q_2\lambda_0^2h_m+2q_{3/2}\lambda_0^{3/2}h_m^{1/2}+q_1\lambda_0\log\frac{h_m}{h_1}+\frac{q_0}{h_1}+\frac{5.203E_f(N)^{1/2}+0.0034}{h_1}\Bigr],\\
+\kappa_3&=\frac{1/2+1/N}{4h_1},\qquad
+\kappa_4=\lambda_0^2\bigl(1+e^{\lambda_0\rho_0/2}\bigr)^2\frac{\rho_0}2\cdot\frac{E_R(N)}{N^2},\\
+\kappa_5&=\Bigl(1+\frac{\lambda_0\rho_0}{2\sqrt2}\Bigr)^2\Bigl(\sqrt{A_5/N}+\sqrt{B_5/N}\Bigr)^2,
+\end{align*}
+where $E_R=(\sqrt{\eE[H_b]}+\sqrt{(N/2+1)/3})^2$, $\eE[H_b]=\frac B3\frac{N^2}2+C_B\Gamma(\frac52)(\frac N2)^{3/2}+\log^2(2\pi)\frac N2+H(4)$, $A_5=\frac B3\lambda_0^2h_m+2C_B\lambda_0^{3/2}h_m^{1/2}+\log^2(2\pi)\lambda_0\log\frac{h_m}{h_1}+\frac{H(4)}{h_1}$ and $B_5=\frac{\lambda_0}3\log\frac{h_m}{h_1}+\frac1{3h_1}$. Each $\kappa_i$ is an upper bound because the lower limits of the $h$-integrals contribute negative terms, which are dropped.
+
+Each $\kappa_i$ is nonincreasing for $N\ge1.3\cdot10^5$. For $\kappa_2$ the only point that needs comment is that $E_f(N)^{1/2}/N$ decreases, that is $E_f'<2E_f$ in the variable $m=\log(N/8)$; here $2E_f-E_f'=25.1273m^2-75.3140m+141.7533$, whose discriminant is $-8575<0$. At $N=1.3\cdot10^5$ the values are $1874.35$, $0.0125$, $0.665$, $0.344$, so $K(N)=\sum_{i=2}^5\sqrt{\kappa_i(N)}\le44.81$. The value $1874.35$ is dominated by $q_2\lambda_0^2\rho_0/2=1863.5$, which comes from the crude bound $Q$ for $y<56H'$ and does not depend on $N$. Hence, with $L=\log N$,
+\begin{equation}\label{eq:majorant}
+\frac{|F(N)|}{NL^3}\le\frac{2c'}{L^3}\Bigl[\frac{(\sqrt{20\lambda_0\Phi_1(L)}+K(N))^2}{(\lambda_0s)^2}+\frac{2h_1P(N)}N\Bigr].
+\end{equation}
+$\Phi_1$ increases in $L$ (its derivative is $F_s>0$), $P(N)/N\le0.25+0.26(L-\log2+1-\gamma_E)+0.26/(1.3\cdot10^5)^2$ increases in $L$, and $K(N)$ and $c'$ decrease. On a cell $[L_a,L_b]$ the right side of \eqref{eq:majorant} is therefore at most its value with $\Phi_1$ and $P$ taken at $L_b$, $K$ and $c'$ taken at $e^{L_a}$ (at $e^{300}$ when $L_a>300$), and $L_a^3$ in the denominator. Over the $99{,}412$ cells of width $0.02$ that cover $[\log(1.3\cdot10^5),2000]$, the largest such value is less than $335.21$. For $L\ge2000$, $\Phi_1(L)\le\frac{k_2}3L^3$, since $-59.9969L^2+331.821L-506.507<0$ for all $L$; with $A^2=20\lambda_0k_2/3$ the right side of \eqref{eq:majorant} is then at most
+\[
+2c'\Bigl[\frac{(A+K(N)L^{-3/2})^2}{(\lambda_0s)^2}+\frac{2h_1P(N)}{NL^3}\Bigr],
+\]
+which decreases in $L$ and is less than $337.603$ at $L=2000$. This proves \cref{thm:main}. \qed
+
+The numerical inequalities used above and in \cref{cor:A,prop:B,prop:C} are certified by a program in exact integer arithmetic. They are the side conditions and the envelope of \cref{prop:B}, the constants of \cref{cor:A} and \cref{prop:C}, the discriminants, the values of the $\kappa_i$, case (i), the cells and the tail. Every real number is enclosed in an interval with dyadic endpoints, each operation rounds outward, and the elementary functions come from series with explicit remainders. The decimals printed in the proofs are rounded values of the certified enclosures; where a decimal is used as a bound it is rounded in the safe direction.
+
+As $N\to\infty$ the right side of \eqref{eq:majorant} tends to
+\[
+C_\infty=\frac{40c'_\infty k_2}{3\lambda_0s^2}=337.56,\qquad c'_\infty=\frac{e+1}4 ,
+\]
+so the constant $338$ is close to the best this argument gives uniformly in $N$.
+
+\subsection{Values at sample $N$}
+
+At a fixed $N$ one can do better than \eqref{eq:majorant} by evaluating Steps 1--5 directly, taking at each $h$ the minimum of the available bounds. Two further facts are used. Since $W(N,h)$ is nonincreasing, $W(N,h)\le\min_{1\le h''\le h}(\text{bound at }h'')$. And for every $H'>0$ put $A=\psi(t+H')-\psi(t)$ and $B'=\lfloor t+H'\rfloor-\lfloor t\rfloor$. An interval of length $H'$ contains at most $\lfloor H'\rfloor+1$ integers, so for $0\le t\le y$ we have $0\le B'\le\lfloor H'\rfloor+1$ and $0\le A\le(\lfloor H'\rfloor+1)\log(y+H')$; also $\int_0^yA\le H'\psi(y+H')$ and $\int_0^yB'\le H'(y+H')$. Since $(A-H')^2\le A^2+H'^2$ and $(A-B')^2\le A^2+B'^2$, one has
+\begin{gather*}
+J(y,H')\le(\lfloor H'\rfloor+1)H'\log(y+H')\,\psi(y+H')+H'^2y,\\
+J_R(y,H')\le(\lfloor H'\rfloor+1)H'\bigl(\log(y+H')\psi(y+H')+y+H'\bigr).
+\end{gather*}
+All integrals are replaced by upper Riemann sums: in $h$ on a geometric grid with ratio at most $10^{1/230}$, using the left endpoint since $W$ is nonincreasing; in $y$ with the right endpoint since $J_R$ and $\int_0^yR^2$ are nondecreasing, with exact weights and an explicit tail. Here the arithmetic is in double precision, with the unrounded coefficients of \cref{prop:B}, and the printed values are rounded up after a relative margin of $10^{-9}$; these values are not part of the certified computation. \Cref{tab:values} lists the results.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$N$ & $10^3$ & $10^4$ & $10^6$ & $10^8$ & $10^{10}$ & $10^{12}$ & $10^{15}$ & $10^{20}$ & $10^{30}$\\
+\midrule
+bound & 1.15 & 1.51 & 5.07 & 22.85 & 51.82 & 75.75 & 105.09 & 142.09 & 189.69\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Upper bounds on RH for $|F(N)|/(N\log^3N)$ at sample $N$.}\label{tab:values}
+\end{table}
+
+At these $N$ the bound divided by $N^{3/2}$ is $12.0$, $11.8$, $13.3$, $14.3$, $6.33$, $1.60$, $0.137$, $1.39\cdot10^{-3}$ and $6.25\cdot10^{-8}$, so it falls below $N^{3/2}$ between $10^{12}$ and $10^{15}$. Between the listed values only \cref{thm:main} applies.
+
+\section{The sum over representations}
+
+\begin{corollary}\label{cor:S}
+Assume RH. For every integer $N\ge100$,
+\[
+\Bigl|S(N)-\frac{N^2}2+2\sum_{|\rho|<N}\frac{N^{\rho+1}}{\rho(\rho+1)}\Bigr|\le338\,N\log^3N+3.18N+3.98+\frac2\pi N^{1/2}\log N .
+\]
+\end{corollary}
+
+\begin{proof}
+Start from \eqref{eq:fujii}. On RH, $|\rho(\rho+1)|\ge\gamma^2$, and $|\rho|\ge N$ exactly when $|\gamma|\ge T=(N^2-1/4)^{1/2}$. Stieltjes integration against $N(t)=N_m(t)+E(t)$ with $|E(t)|\le0.28\log t$ gives, for $T>2\pi$,
+\[
+\sum_{\gamma\ge T}\gamma^{-2}\le\frac{\log(T/2\pi)+1}{2\pi T}+\frac{0.56\log T+0.14}{T^2},
+\]
+so the zeros with $|\rho|\ge N$ contribute at most $4N^{3/2}$ times this, which is at most $\frac2\pi N^{1/2}\log N$ for $N\ge100$. The terms $-(2\log2\pi-\frac12)N+2\frac{\zeta'}{\zeta}(-1)-\sum_kN^{1-2k}/(k(2k-1))$ are at most $3.18N+3.98$ in absolute value, since $2\frac{\zeta'}{\zeta}(-1)=3.9701\ldots$ and the sum over $k$ lies in $(0,2\log2]$. Finally apply \cref{thm:main}.
+\end{proof}
+
+For integers $N\ge e^{10^6}$ the right side is at most $338.01\,N\log^3N$. On RH the bound of \cite[Theorem~3.2]{BEP} is $13.149\,N\log^5N$, larger by a factor of about $3.9\cdot10^{10}$ at $N=e^{10^6}$. Their bound holds without RH.
+
+\section{Where the constant is lost}\label{sec:losses}
+
+From the primes up to $2.2\cdot10^6$, $\max|F(N)|/(N\log^3N)=0.0093$ and $\max|F(N)|/(N\log N)=0.28$ for $100\le N\le2\cdot10^6$, so the proven constant is about $4\cdot10^4$ times the observed size on the $\log^3$ scale. The losses are, in order of size: \cref{prop:B} is far above the true multiplicative Selberg integral (absolute values in the window sum, the factor $e^{2u}\le4X^2$, and $\log^2$ where pair correlation predicts $\log$); the averaging lemma costs the factor $40$; and the kernel and Gallagher constants contribute $c'_\infty=0.93$ and $1/(\lambda_0s^2)=2.17$. Each of these has a sharper route: smooth majorants in \cref{lem:G}, a better averaging lemma, and a sum over zeros that keeps the oscillation of $a_\rho$ instead of the majorant $\min(c_1,c_2/t)$, which alone is worth about $4/\pi$.
+
+The power $\log^3$ is a different matter, since it comes from the bound $J(x,h)\ll hx\log^2(2x/h)$. A form of Montgomery's pair correlation conjecture gives $J(x,h)\ll hx\log x$, and then $F(N)\ll N\log^2N$ \cite[Theorem~8]{GS}; on RH an asymptotic form of that conjecture is equivalent to an asymptotic formula for these variances \cite{GM}.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Prove $|F(N)|\le CN\log^3N$ on RH with $C$ below $100$. Each loss listed in \cref{sec:losses} has a sharper treatment in principle, but the sharper sum over zeros in \cref{prop:B} needs a bound for $\sum a_\rho\overline{a_{\rho'}}$ that keeps the phases, and the tent weight of \cref{lem:G} discards them.
+\item Is there an averaging lemma that passes from the multiplicative to the additive Selberg integral at a cost below $40$? The proof in \cite{GS} loses a factor $2$ at $(a+b)^2\le2a^2+2b^2$ and a factor $8$ through the range of $\delta$.
+\item On RH, is $\limsup_{N\to\infty}|F(N)|/(N\log^2N)$ finite? The method stops at $\log^3$ because from RH alone one knows only $J(x,h)\ll hx\log^2(2x/h)$; by \cite[Theorem~8]{GS} a pair correlation hypothesis would give $\log^2$.
+\item Give an explicit unconditional bound for $F(N)$ in terms of a zero-free region, in the spirit of \cite{BCSS}. \Cref{prop:A} uses RH through $\rho_1+\overline{\rho_2}=1+i(\gamma_1-\gamma_2)$, and the argument has no substitute when zeros may lie off the line.
+\item Prove an analogue of \cref{thm:main} on GRH for the sums in arithmetic progressions studied in \cite{BEP} and \cite{Ikeda}. The inputs would be explicit Cram\'er and Selberg bounds for $\psi(x;q,a)$ that are uniform in $q$ and hold in every range, and these are not available.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work.
+They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record
+claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the
+Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement below.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{AI declaration}
+The proofs, the computer programs and the numerical values were produced by Claude agents (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, on a problem set by the author. Two further Claude agents read the proofs independently and recomputed the constants with programs of their own. Claude Opus 5.5 wrote the manuscript, Claude Fable 5.2 wrote the interval-arithmetic certificate and revised the text, and Claude Sonnet 5.6 checked the references and made the final corrections. The argument rests on the route of Goldston and Suriajaya \cite{GS}, on the constant of Brent, Platt and Trudgian \cite{BPT}, and on the lemmas of Gallagher \cite{Gallagher} and of Saffari and Vaughan \cite{SV}; those results are theirs. A further Claude agent checked the proofs and the constants before release. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Code and data}
+The Python programs that evaluate the constants of \cref{prop:B}, the cells and tail in the proof of \cref{thm:main}, the values in \cref{tab:values} and the prime checks of \cref{sec:losses}, together with their output, are posted with this paper at \url{https://github.com/yspennstate/explicit-constant-average-goldbach-rh}. The table and the prime checks use NumPy. Among them is the certificate \texttt{cert\_iv.py}, which uses only the Python standard library, runs in under a minute and writes the log \texttt{cert\_iv.log}.
+
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Banks} W.~D. Banks, \emph{The Alp\"oge-Claude proof of the Riemann hypothesis}, arXiv:2612.09198, 2026.
+
+\bibitem{BEP} G.~Bhowmik, A.-M. Ernvall-Hyt\"onen and N.~Palojärvi, \emph{Explicit estimates for the Goldbach summatory function}, arXiv:2411.00323v2, 2025.
+
+\bibitem{BHMS} G.~Bhowmik, K.~Halupczok, K.~Matsumoto and Y.~Suzuki, \emph{Goldbach representations in arithmetic progressions and zeros of Dirichlet $L$-functions}, Mathematika \textbf{65} (2019), 57--97; arXiv:1704.06103.
+
+\bibitem{BSP} G.~Bhowmik and J.-C. Schlage-Puchta, \emph{Mean representation number of integers as the sum of primes}, Nagoya Math. J. \textbf{200} (2010), 27--33; arXiv:0806.3295.
+
+\bibitem{BCSS} K.~Billington, M.~Cheng, J.~Schettler and A.~I. Suriajaya, \emph{The average number of Goldbach representations and zero-free regions of the Riemann zeta-function}, Int. J. Number Theory \textbf{21} (2025), no.~2, 289--316; arXiv:2306.09102.
+
+\bibitem{BPT} R.~P. Brent, D.~J. Platt and T.~S. Trudgian, \emph{The mean square of the error term in the prime number theorem}, J. Number Theory \textbf{238} (2022), 740--762; arXiv:2008.06140.
+
+\bibitem{BKP} J.~Br\"udern, J.~Kaczorowski and A.~Perelli, \emph{Explicit formulae for averages of Goldbach representations}, Trans. Amer. Math. Soc. \textbf{372} (2019), 6981--6999; arXiv:1712.00737.
+
+\bibitem{Cantarini} M.~Cantarini, \emph{Explicit formula for the average of Goldbach and prime tuples representations}, arXiv:1801.08475, 2018.
+
+\bibitem{CH} A.~Chirre and M.~V. Hagen, \emph{On Goldbach numbers in short intervals}, arXiv:2512.23534, 2025.
+
+\bibitem{CHD} M.~Cully-Hugill and A.~W. Dudek, \emph{An explicit mean-value estimate for the prime number theorem in intervals}, J. Aust. Math. Soc. \textbf{117} (2024), no.~1, 1--15; arXiv:2206.00433.
+
+\bibitem{Fujii} A.~Fujii, \emph{An additive problem of prime numbers}, Acta Arith. \textbf{58} (1991), 173--179.
+
+\bibitem{FujiiII} A.~Fujii, \emph{An additive problem of prime numbers. II}, Proc. Japan Acad. Ser. A Math. Sci. \textbf{67} (1991), 248--252.
+
+\bibitem{Gallagher} P.~X. Gallagher, \emph{A large sieve density estimate near $\sigma=1$}, Invent. Math. \textbf{11} (1970), 329--339.
+
+\bibitem{GM} D.~A. Goldston and H.~L. Montgomery, \emph{Pair correlation of zeros and primes in short intervals}, in: Analytic Number Theory and Diophantine Problems, Progr. Math. \textbf{70}, Birkh\"auser, 1987, 183--203.
+
+\bibitem{GS} D.~A. Goldston and A.~I. Suriajaya, \emph{On an average Goldbach representation formula of Fujii}, Nagoya Math. J. \textbf{250} (2023), 511--532; arXiv:2110.14250.
+
+\bibitem{GY} D.~A. Goldston and L.~Yang, \emph{The average number of Goldbach representations}, in: Y.~Tian and Y.~Ye (eds.), \emph{Prime Numbers and Representation Theory}, Science Press, Beijing, 2017, 1--12; arXiv:1601.06902.
+
+\bibitem{Granville} A.~Granville, \emph{Refinements of Goldbach's conjecture, and the generalized Riemann hypothesis}, Funct. Approx. Comment. Math. \textbf{37} (2007), 159--173; corrigendum, ibid. \textbf{38} (2008), 235--237.
+
+\bibitem{Ikeda} K.~Ikeda and A.~I. Suriajaya, \emph{The average number of Goldbach representations over multiples of $q$}, Funct. Approx. Comment. Math. \textbf{73} (2025), no.~2, 169--183; arXiv:2405.04315.
+
+\bibitem{LZ} A.~Languasco and A.~Zaccagnini, \emph{The number of Goldbach representations of an integer}, Proc. Amer. Math. Soc. \textbf{140} (2012), 795--804; arXiv:1011.3198.
+
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, 2007.
+
+\bibitem{ERH} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript, December 2026, in the collection \url{https://github.com/openai/math}, result 384.
+
+\bibitem{RS} J.~B. Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SV} B.~Saffari and R.~C. Vaughan, \emph{On the fractional parts of $x/n$ and related sequences. II}, Ann. Inst. Fourier (Grenoble) \textbf{27} (1977), no.~2, 1--30.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\end{document}

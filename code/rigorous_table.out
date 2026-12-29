@@ -1,0 +1,10 @@
+K2=12.563638 K1=-23.153154 K0=32.659998 lam=0.742019 s=0.788470 mode=triv runmin=True parseval=True hdec=230 sratio=1.005
+N=1e3: C(N) <= 1.15  (raw 1.147996; bound/N^1.5=1.1966e+01; h-pts 683, y-cells 2099, 2s)
+N=1e4: C(N) <= 1.51  (raw 1.508851; bound/N^1.5=1.1789e+01; h-pts 913, y-cells 2105, 4s)
+N=1e6: C(N) <= 5.07  (raw 5.060102; bound/N^1.5=1.3343e+01; h-pts 1373, y-cells 2118, 9s)
+N=1e8: C(N) <= 22.85  (raw 22.840372; bound/N^1.5=1.4276e+01; h-pts 1833, y-cells 2130, 18s)
+N=1e10: C(N) <= 51.82  (raw 51.815482; bound/N^1.5=6.3257e+00; h-pts 2293, y-cells 2142, 28s)
+N=1e12: C(N) <= 75.75  (raw 75.745095; bound/N^1.5=1.5979e+00; h-pts 2753, y-cells 2153, 43s)
+N=1e15: C(N) <= 105.09  (raw 105.084578; bound/N^1.5=1.3692e-01; h-pts 3443, y-cells 2168, 72s)
+N=1e20: C(N) <= 142.09  (raw 142.089094; bound/N^1.5=1.3877e-03; h-pts 4593, y-cells 2191, 141s)
+N=1e30: C(N) <= 189.69  (raw 189.680966; bound/N^1.5=6.2522e-08; h-pts 6893, y-cells 2230, 409s)

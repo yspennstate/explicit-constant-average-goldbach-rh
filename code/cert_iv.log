@@ -1,0 +1,160 @@
+cert_iv.py: certified arithmetic for |F(N)| <= 338 N log^3 N on RH (paper/main.tex)
+Python 3.13.17; integers only, P = 256 fractional bits, outward rounding
+
+== 0. Self-test of the arithmetic (not part of the certificate)
+PASS  self-test pi agrees with its known 50 decimals, width below 2^-216   [3.141592653589793238462643383279, 3.141592653589793238462643383280]
+PASS  self-test log 2 agrees with its known 50 decimals, width below 2^-216   [0.693147180559945309417232121458, 0.693147180559945309417232121459]
+PASS  self-test Euler gamma agrees with its known 50 decimals, width below 2^-216   [0.577215664901532860606512090082, 0.577215664901532860606512090083]
+PASS  self-test e agrees with its known 50 decimals, width below 2^-216   [2.718281828459045235360287471352, 2.718281828459045235360287471353]
+PASS  self-test: sqrt, log, exp, sin, cos enclosures contain the math-module values at 400 random points   misses 0, largest relative width seen in double precision 0.0e+00
+PASS  self-test: exp(log x) and log(exp x) enclose x = 7/3
+PASS  self-test: sqrt(2)^2 encloses 2
+PASS  self-test: sin^2 + cos^2 encloses 1 at 11/10
+
+== 1. Inputs (exact decimals)
+B = 8603/10000, zero-count constant 7/25, psi constant 103883/100000 (used as 26/25), W = 23/10, phi = 29139/25000, h1 = 10, N1 = 130000
+stated (k2, k1, k0) = (314091/25000, -463063/20000, 1633/50) = (12.56364, -23.15315, 32.66); stated eps constants 5203/1000, 17/5000
+PASS  psi constant: 1.03883 <= 1.04
+
+== 2. Lemma 2.2 and Corollary A
+PASS  c(2) = log 2pi + (1/2) log(3/4): paper prints 1.694 (lb)   [1.69403603, 1.69403604]
+PASS  B/3: paper prints 0.28677 (ub)   [0.286766666, 0.286766667]
+PASS  C_B = 2 log(2pi) sqrt(B)/(2^(3/2) - 1): paper prints 1.86464 (ub)   [1.864634692, 1.864634693]
+PASS  log^2(2pi): paper prints 3.37780 (ub)   [3.377792111, 3.377792112]
+PASS  H(4): paper prints 9.01613 (trunc)   [9.016136155, 9.016136156]
+
+== 3. Proposition B: side conditions and the envelope (W = 2.3)
+PASS  W < 14.13 (only pairs of zeros of the same sign interact)
+PASS  W U <= pi (Lemma G needs W <= pi/U), and W U <= 3/2 for the sine routine   [0.7971192576, 0.7971192577]
+N_m(14) = [0.431995985469, 0.431995985470]
+PASS  N_m(14): paper prints 0.43199 (trunc)   [0.431995985, 0.431995986]
+PASS  N_m(14) > 0
+alpha = [5.9437185958, 5.9437185959]   beta = [-2.2493351302, -2.2493351301]   s = [0.8974141293, 0.8974141294]   4 pi/(W^2 s^2) = [2.9496357338, 2.9496357339]
+PASS  alpha: paper prints 5.9437 (trunc)   [5.94371859, 5.94371860]
+PASS  beta: paper prints -2.2493 (trunc)   [-2.24933514, -2.24933513]
+PASS  s = sin(WU)/(WU): paper prints 0.8974 (trunc)   [0.89741412, 0.89741413]
+PASS  4*0.28 = 1.12 and 0.28*4*2/14 = 0.16 (the printed coefficients of alpha and beta)
+PASS  beta < 0
+PASS  beta - alpha log(2pi) < 0
+PASS  alpha log 14 + beta > 0 (Phi >= 0 on [14, inf))   [13.4364789953, 13.4364789954]
+PASS  log 14 > 1/2 - beta/alpha (Phi decreases beyond t_*)   [0.878439, 0.878440] < [2.639057, 2.639058]
+PASS  the dropped lower-limit term of Step 3 is >= 0   14 [..] = [62.356139, 62.356140]
+PASS  the c_1^2 bracket has nonnegative coefficients (so c_1^2 <= delta/7 may be used)   r2 [3.328482, 3.328483] r1 [0.039696, 0.039697] r0 [5.980453, 5.980454]
+exact envelope coefficients: k2* = [12.563637937830, 12.563637937831]  k1* = [-23.153154259721, -23.153154259720]  k0* = [32.659998185550, 32.659998185551]
+PASS  k2* <= stated k2   12.563637938 <= 314091/25000
+PASS  k1* <= stated k1   -23.153154259 <= -23.15315
+PASS  k0* <= stated k0   32.659998186 <= 32.66
+PASS  k2*: paper prints 12.563637 (trunc)   [12.5636379378, 12.5636379379]
+PASS  k1*: paper prints -23.153154 (trunc)   [-23.1531542598, -23.1531542597]
+PASS  k0*: paper prints 32.659998 (trunc)   [32.6599981855, 32.6599981856]
+PASS  stated k's are within 1e-5 of the exact ones
+PASS  8 alpha/(W^2 s^2), leading coefficient of the closed form: paper prints 11.16 (rnd)   [11.16109355, 11.16109356]
+PASS  k2 (as printed in the remark after Prop. B): paper prints 12.56 (rnd)   [12.56363999, 12.56364001]
+PASS  k2/3: paper prints 4.2 (rnd)   [4.18787999, 4.18788001]
+
+== 4. Proposition C
+PASS  b1 = k2(1 - 2 log 2) + k1: paper prints -28.006 (rnd)   [-28.00641329, -28.00641328]
+PASS  b0: paper prints 52.814 (rnd)   [52.81405011, 52.81405012]
+PASS  f(L) = k2(L^2+L+1/2) + k1(L+1/2) + k0 has negative discriminant (f > 0)   disc = -1263.091
+PASS  F_q has negative discriminant (F_q > 0)   [-1869.7877, -1869.7876]
+PASS  f increases on [0.422, inf), and 0.422 < log 14   vertex of f = 0.421435
+PASS  (8/3)((2+sqrt2)/sqrt2) 8^(3/2) (2/56): paper prints 5.2026 (trunc)   [5.20261114, 5.20261115]
+PASS  eps constant: 5.2026.. <= 5.203   5.20261115
+PASS  512 (8/7) 56^-3: paper prints 0.00333 (trunc)   [0.003331945, 0.003331946]
+PASS  eps constant: 512 (8/7)/56^3 <= 0.0034   0.00333195
+PASS  (2x/h)(5/16) x^2 (eta^2/2) = 20 h x with eta = 8h/x: 2 (5/16) 32 = 20
+PASS  second cross term: 2 * 8 * (4/9) * (64 + 8) = 512
+
+== 5. Assembly: constants
+PASS  phi = 1.16556 lies in (0, pi/2]
+PASS  the root of tan(phi) = 2 phi in (0, pi/2) lies in (1.16556, 1.16557)   sin - 2 phi cos: [-0.00000208, -0.00000207] at 1.16556, [0.00001540, 0.00001541] at 1.16557
+PASS  lambda_0 = 2 phi/pi: paper prints 0.742019 (rnd)   [0.7420185418, 0.7420185419]
+PASS  s = sin(phi)/phi: paper prints 0.788470 (rnd)   [0.7884701382, 0.7884701383]
+PASS  H' = lambda_0 h >= 1 for h >= h1   [7.420185, 7.420186]
+rho_0 = 4(e-1)/(e+1) = [1.8484686290, 1.8484686291]
+F_s(l) = k2 l^2 + e1 l + e0 with e1 = [-17.38299292, -17.38299291], e0 = [51.32180458, 51.32180459]
+PASS  F_s has negative discriminant (F_s > 0, so Phi_1 increases)   [-2276.9863, -2276.9862]
+Phi_1(L) = p3 L^3 + p2 L^2 + p1 L + p0:  p3 = [4.18787999, 4.18788001]  p2 = [-59.99694952, -59.99694951]  p1 = [331.82107389, 331.82107390]  p0 = [-506.50672416, -506.50672415]
+PASS  p3 = k2/3: paper prints 4.18788 (rnd)   [4.187879999, 4.187880001]
+PASS  p2: paper prints -59.9969 (rnd)   [-59.99694952, -59.99694951]
+PASS  p1: paper prints 331.821 (rnd)   [331.82107389, 331.82107390]
+PASS  p0: paper prints -506.507 (rnd)   [-506.50672416, -506.50672415]
+PASS  the two forms of Phi_1 agree at L = 37/3
+PASS  p2 L^2 + p1 L + p0 < 0 for all L (so Phi_1(L) <= (k2/3) L^3)   discriminant [-11450.21, -11450.20]
+L1 = log(130000) = [11.775289729437, 11.775289729438]
+kappa_2..kappa_5 at N1: [1874.345880, 1874.345881]  [0.012500, 0.012501]  [0.665294, 0.665295]  [0.343577, 0.343578]
+PASS  kappa_2(N1): paper prints 1874.35 (rnd)   [1874.34588016, 1874.34588017]
+PASS  kappa_3(N1): paper prints 0.0125 (rnd)   [0.01250019, 0.01250020]
+PASS  kappa_4(N1): paper prints 0.665 (rnd)   [0.66529405, 0.66529406]
+PASS  kappa_5(N1): paper prints 0.344 (rnd)   [0.34357762, 0.34357763]
+PASS  K(N1): paper prints 44.81 (ub)   [44.80733120, 44.80733121]
+PASS  q2 lambda_0^2 rho_0/2: paper prints 1863.5 (rnd)   [1863.50760607, 1863.50760608]
+PASS  rho_0 N1/(2 h1) >= e (log(h_m/h1)/N decreases for N >= N1)
+2 E_f - E_f' = A m^2 + B m + C with A = [25.127279, 25.127281], B = [-75.314020, -75.314019], C = [141.753295, 141.753296], discriminant [-8575.298, -8575.297]
+PASS  A = 2 k2: paper prints 25.1273 (rnd)   [25.12727999, 25.12728001]
+PASS  B: paper prints -75.3140 (rnd)   [-75.31401927, -75.31401926]
+PASS  C: paper prints 141.7533 (rnd)   [141.75329560, 141.75329561]
+PASS  discriminant of 2E_f - E_f': paper prints -8575 (rnd)   [-8575.29750047, -8575.29750046]
+PASS  2 E_f - E_f' > 0 for all m (so E_f^(1/2)/N decreases)
+PASS  the quadratic equals 2 E_f - E_f' at m = 17/2
+PASS  P(N)/N bound increases in L and its constant term is positive (so P/(N L^3) decreases)   [0.17970566, 0.17970567]
+PASS  Phi_1(L1) > 0 (the square root in the majorant is defined from L1 on)   [1919.4427, 1919.4428]
+
+== 6. Case (i): 2 <= N <= N1, no hypothesis
+PASS  (1 + 1.03883)^2 <= 4.1616 = 2.04^2
+PASS  4.1616 * 2/log^3 2: paper prints 25.0 (ub)   [24.99274438, 24.99274439]
+PASS  4.1616 * N1/log^3 N1: paper prints 331.4 (ub)   [331.35145509, 331.35145510]
+PASS  e^3 lies in [2, N1] (N/log^3 N decreases up to e^3 and increases after)
+PASS  case (i): max(4.1616*2/log^3 2, 4.1616*N1/log^3 N1) < 338   24.9928, 331.3515
+
+== 7. Case (ii): cells on [L1, 2000]
+K(e^300) = [44.6538219766, 44.6538219767]   c'(e^300) = [0.929570457114, 0.929570457115]
+PASS  99412 cells of width 0.02 cover [L1, 2000]: L1 + 99411/50 < 2000 <= L1 + 99412/50
+   majorant at the point L = 12: [152.429043, 152.429044]   double precision: 152.429044
+   majorant at the point L = 20: [188.108782, 188.108783]   double precision: 188.108782
+   majorant at the point L = 50: [260.633260, 260.633261]   double precision: 260.633260
+   majorant at the point L = 100: [295.401428, 295.401429]   double precision: 295.401429
+   majorant at the point L = 300: [322.454886, 322.454887]   double precision: 322.454886
+   majorant at the point L = 1000: [332.871019, 332.871020]   double precision: 332.871019
+   majorant at the point L = 1999.98: [335.191494, 335.191495]   double precision: 335.191494
+PASS  self-test: the double-precision majorant agrees with the enclosures at these points to 1e-9
+   20000 cells done, running maximum 326.470622  (22 s)
+   40000 cells done, running maximum 331.831871  (23 s)
+   60000 cells done, running maximum 333.694239  (24 s)
+   80000 cells done, running maximum 334.641398  (26 s)
+cells done: 99412; the largest cell value lies in [335.20156801, 335.20156802]; attained in cell 99410, L_a = [1999.9752, 1999.9753]
+PASS  every cell value is below 338   max <= 335.201569
+PASS  largest cell value: paper prints 335.21 (ub)   [335.20156801, 335.20156802]
+
+== 8. Case (ii): tail L >= 2000
+A = sqrt(20 lambda_0 k2/3) = [7.8835076091, 7.8835076092];  tail majorant at L = 2000: [337.6029886778, 337.6029886779]
+PASS  tail majorant at L = 2000 is below 338   <= 337.60298868
+PASS  tail majorant at L = 2000: paper prints 337.603 (ub)   [337.60298867, 337.60298868]
+C_inf = 40 c'_inf k2/(3 lambda_0 s^2) = [337.5602310372, 337.5602310373]
+PASS  C_inf: paper prints 337.56 (rnd)   [337.56023103, 337.56023104]
+PASS  C_inf <= tail majorant (consistency)
+
+== 9. Other numbers printed in the paper (not needed for the theorem)
+PASS  Prop. A, X = 2: int_X^2X (psi - x)^2 / bound: paper prints 0.32 (rnd)   [0.32003570, 0.32003571]
+PASS  Prop. A, X = 3: int_X^2X (psi - x)^2 / bound: paper prints 0.26 (rnd)   [0.25861611, 0.25861612]
+PASS  Prop. A, X = 5: int_X^2X (psi - x)^2 / bound: paper prints 0.21 (rnd)   [0.21190350, 0.21190351]
+PASS  Prop. A, X = 10: int_X^2X (psi - x)^2 / bound: paper prints 0.18 (rnd)   [0.17882390, 0.17882391]
+PASS  Prop. A, X = 30: int_X^2X (psi - x)^2 / bound: paper prints 0.12 (rnd)   [0.11634225, 0.11634226]
+PASS  Prop. A, X = 100: int_X^2X (psi - x)^2 / bound: paper prints 0.07 (rnd)   [0.06948748, 0.06948749]
+PASS  1/(lambda_0 s^2): paper prints 2.17 (rnd)   [2.16777769, 2.16777770]
+PASS  c'_inf = (e+1)/4: paper prints 0.93 (rnd)   [0.92957045, 0.92957046]
+PASS  ratio 13.149 (10^6)^2 / 338.01 in units of 10^10: paper prints 3.9 (rnd)   [3.89012159, 3.89012160]
+
+== 10. Corollary on S(N) (N >= 100)
+PASS  2 log 2pi - 1/2: paper prints 3.18 (ub)   [3.17575413, 3.17575414]
+-zeta'(2) in [0.93754780, 0.93754870];  2 zeta'/zeta(-1) in [3.97010690, 3.97010799]
+PASS  2 zeta'/zeta(-1): paper prints 3.9701 (trunc)   [3.97010690, 3.97010799]
+PASS  2 zeta'/zeta(-1) <= 3.98 and 2 log 2 <= 3.98
+PASS  corollary tail: h(100) <= log 2pi - 1   [0.170956, 0.170957] <= [0.837877, 0.837878]
+PASS  2*0.28 = 0.56 and 0.28/2 = 0.14 (constants of the zero sum)
+
+== Summary
+checks: 103, failed: 0
+CERTIFIED: on RH, |F(N)| <= 338 N log^3 N for every integer N >= 2, given the inputs listed in section 1
+and the formulas of the paper. Largest cell value <= 335.2016, tail <= 337.6030, C_inf <= 337.5603.
+elapsed 30 s

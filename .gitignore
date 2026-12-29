@@ -1,0 +1,5 @@
+main.log
+*.aux
+*.out
+!code/*.out
+__pycache__/
